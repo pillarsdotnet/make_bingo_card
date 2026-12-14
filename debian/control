@@ -1,0 +1,32 @@
+Source: make-bingo-card
+Section: utils
+Priority: optional
+Maintainer: Robert August Vincent II (Bob) <pillarsdotnet@gmail.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://forgejo.bobbalisa.org/pillarsdotnet/make_bingo_card
+
+Package: make-bingo-card
+Architecture: all
+Depends:
+ python3-reportlab,
+ ${misc:Depends},
+ ${python3:Depends},
+Description: build two printable bingo cards from a list of squares
+ make_bingo_card reads a text file holding one bingo square per line and
+ writes two print-ready PDFs, each a 5x5 grid with a free middle cell.
+ .
+ The squares are shuffled into a circular buffer, the first card takes 24 of
+ them and the second takes the next 24, so two players holding one card each
+ share as few squares as the list allows and never see the same layout.
+ .
+ Every cell is ruled with a 2mm black border and padded by 5mm, and its text
+ is wrapped at spaces and centered both ways. The font size is chosen per
+ card: the largest whole point size at which every square still fits inside
+ its cell.

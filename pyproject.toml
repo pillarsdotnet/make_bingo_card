@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "make_bingo_card"
+version = "1.0.0"
+description = "Build two printable 5x5 bingo cards from a text file of squares"
+readme = "README.md"
+requires-python = ">=3.11"
+# Kept as a TOML table, which setuptools deprecates, because noble must
+# build this. PEP 639's SPDX string needs setuptools >= 77.0.0; noble ships
+# 68.1.2, which rejects a bare string outright. Swap this for
+# `license = "MIT"` and drop this comment once noble stops being a target;
+# see .forgejo/workflows/registry.yml for the series matrix.
+license = { text = "MIT" }
+authors = [{ name = "pillarsdotnet", email = "pillarsdotnet@gmail.com" }]
+keywords = ["bingo", "pdf", "printable", "party", "reportlab"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Games/Entertainment",
+    "Topic :: Printing",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "reportlab>=3.6",
+]
+
+[project.scripts]
+make_bingo_card = "make_bingo_card.core:main"
+
+[project.urls]
+Homepage = "https://forgejo.bobbalisa.org/pillarsdotnet/make_bingo_card"
+Source = "https://forgejo.bobbalisa.org/pillarsdotnet/make_bingo_card"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 80
+src = ["src"]
+
+[tool.ruff.lint]
+# Enable the entire Ruff rule set; suppress only mutually-incompatible rules.
+select = ["ALL"]
+ignore = [
+    "D203",  # conflicts with D211 — keep D211 (no blank line before class docstring)
+    "D213",  # conflicts with D212 — keep D212 (summary on first line)
+]
+
+[tool.mypy]
+# Pin the target so mypy checks the language level we actually support
+# (requires-python) instead of whatever interpreter happens to run the hook.
+python_version = "3.11"
+files = ["src"]
+ignore_missing_imports = false
+warn_unused_ignores = true
+
+# reportlab ships no type information, so don't fail on its missing stubs.
+[[tool.mypy.overrides]]
+module = ["reportlab", "reportlab.*"]
+ignore_missing_imports = true

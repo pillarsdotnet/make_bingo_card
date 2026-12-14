@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Robert August Vincent II <pillarsdotnet@gmail.com>
+# Co-author: Claude Code.
+#
+# NOT AN INSTALL MANIFEST. Nothing installs from this file. The Debian
+# package depends on python3-reportlab from the archive, and pyproject.toml
+# carries the real version floor for a pip install. Running
+# `pip install -r requirements.txt` would pull old pinned wheels from PyPI;
+# don't.
+#
+# This file exists so the vulnerability gate has something to read. `trivy
+# fs` scans lock files and a file named exactly requirements.txt; a
+# pyproject.toml dependency list is not one of them, so without this the
+# scan in .forgejo/workflows/registry.yml reported "Supported files for
+# scanner(s) not found" and passed having checked nothing. Measured
+# 2026-12-14.
+#
+# One pin per supported Ubuntu series, naming the upstream version that
+# series' python3-reportlab carries, because the deb is built for each of
+# them and trivy reports every pinned version separately. Keep these in step
+# with the series matrix in .forgejo/workflows/registry.yml;
+# `rmadison -u ubuntu python3-reportlab` gives the versions.
+reportlab==4.1.0   # noble    24.04 (python3-reportlab 4.1.0-4)
+reportlab==4.4.10  # resolute 26.04 (python3-reportlab 4.4.10-1)
+reportlab==5.0.0   # stonking 26.10 (python3-reportlab 5.0.0-4)
