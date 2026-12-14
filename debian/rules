@@ -1,0 +1,11 @@
+#! /usr/bin/make -f
+
+export PYBUILD_DESTDIR=debian/make-bingo-card
+
+# There is no test suite; without this, pybuild's fallback "unittest discover"
+# imports the package, whose reportlab import needs python3-reportlab - a
+# runtime dependency the build container does not carry.
+export PYBUILD_DISABLE=test
+
+%:
+	dh $@ --buildsystem=pybuild
